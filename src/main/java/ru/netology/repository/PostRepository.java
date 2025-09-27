@@ -1,5 +1,6 @@
 package ru.netology.repository;
 
+import ru.netology.exception.NotFoundException;
 import ru.netology.model.Post;
 
 import java.util.ArrayList;
@@ -50,7 +51,9 @@ public class PostRepository {
         return post;
     }
 
-    public void removeById(long id) {
-        posts.remove(id);
+    public void removeById(long id) throws NotFoundException {
+        if (posts.remove(id) == null) {
+            throw new NotFoundException("ID " + id + " not found");
+        }
     }
 }
