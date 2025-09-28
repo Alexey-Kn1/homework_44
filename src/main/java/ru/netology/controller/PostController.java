@@ -30,7 +30,7 @@ public class PostController {
         try {
             res = service.getById(id);
         } catch (NotFoundException e) {
-            response.setStatus(404);
+            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
 
             return;
         }
@@ -52,7 +52,7 @@ public class PostController {
         try {
             service.removeById(id);
         } catch (NotFoundException e) {
-            response.setStatus(404);
+            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
         }
     }
 }
