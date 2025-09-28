@@ -1,6 +1,7 @@
 package ru.netology.servlet;
 
 import ru.netology.controller.PostController;
+import ru.netology.exception.NotFoundException;
 import ru.netology.repository.PostRepository;
 import ru.netology.service.PostService;
 
@@ -14,7 +15,7 @@ public class MainServlet extends HttpServlet {
     private static final String METHOD_GET = "GET";
     private static final String METHOD_POST = "POST";
     private static final String METHOD_DELETE = "DELETE";
-    private static final Pattern REGEX_FOR_GETTING_ID = Pattern.compile("(?<=/)\\d+");
+    private static final Pattern REGEX_FOR_GETTING_ID = Pattern.compile("(?<=/)\\d+$");
 
     private PostController controller;
 
@@ -59,8 +60,12 @@ public class MainServlet extends HttpServlet {
 
     private static long getIdFromRequestPath(String requestLine) {
         Matcher matcher = REGEX_FOR_GETTING_ID.matcher(requestLine);
-        String idPresentation = matcher.group();
-        return Long.parseLong(idPresentation);
+        if (matcher.find()) {
+            String idPresentation = matcher.group();
+            return Long.parseLong(idPresentation);
+        } else {
+            throw new NotFoundException();
+        }
     }
 }
 
